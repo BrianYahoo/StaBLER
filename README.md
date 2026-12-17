@@ -2,16 +2,16 @@
   <img src="docs/assets/mark.svg" width="86" alt="StaBLER">
   <h1>StaBLER</h1>
   <p><strong>Efficient and Stable Whole-Brain Model Fitting via Block-Lyapunov<br>Adjoint Differentiation with Eigenmode Reparameterization</strong></p>
-  <p><a href="https://pypi.org/project/StaBLER/"><img src="https://img.shields.io/pypi/v/StaBLER?color=166962" alt="PyPI"></a> <img src="https://img.shields.io/badge/Python-3.10%2B-315771" alt="Python 3.10 and later"> <img src="https://img.shields.io/badge/PyTorch-CPU%20%7C%20CUDA-766285" alt="PyTorch on CPU or CUDA"></p>
-  <p><a href="https://brianyahoo.github.io/StaBLER/">Documentation</a> · <a href="#first-fit">First fit</a> · <a href="#method">Method</a> · <a href="https://brianyahoo.github.io/StaBLER/reference.html">API reference</a></p>
+  <p><img src="https://img.shields.io/pypi/v/StaBLER?color=166962" alt="PyPI"> <img src="https://img.shields.io/badge/Python-3.10%2B-315771" alt="Python 3.10 and later"> <img src="https://img.shields.io/badge/PyTorch-CPU%20%7C%20CUDA-766285" alt="PyTorch on CPU or CUDA"></p>
+  <p><a href="https://brianyahoo.github.io/StaBLER/">Documentation</a></p>
 </div>
 
 StaBLER fits whole-brain circuits to resting-state functional connectivity (FC). Start with a structural connectivity matrix (SC) and an empirical FC matrix. Estimate regional parameters, optionally infer long-range coupling, and compare the analytical prediction with independent nonlinear simulations.
 
 <p align="center">
-  <a href="https://brianyahoo.github.io/StaBLER/quickstart.html"><img src="docs/assets/overview.png" width="606" alt="Three simulated BOLD traces and a comparison of simulated, empirical and analytical FC. The simulated FC correlates 0.968 with empirical FC and 0.992 with analytical FC."></a>
+  <img src="docs/assets/overview.png" width="606" alt="Three simulated BOLD traces and a comparison of simulated, empirical and analytical FC. The simulated FC correlates 0.968 with empirical FC and 0.992 with analytical FC.">
   <br>
-  <sub><strong>Glasser360 · Infer SC</strong>　 Three regions from one trial · FC averaged across 20 trials · <a href="https://brianyahoo.github.io/StaBLER/quickstart.html">Reproduce this example</a></sub>
+  <sub><strong>Glasser360 · Infer SC</strong>　 BOLD traces from three regions in one trial · Simulated FC averaged across 20 trials</sub>
 </p>
 
 ## First fit
@@ -29,7 +29,7 @@ analytical = model.analytical_fc
 simulated = model.simulate(seed=1)
 ~~~
 
-For your own data, call <code>stabler.fit(sc, fc)</code>. Rows in SC receive input from columns. Use a zero diagonal and match the parcel order in both matrices. The bilateral example has two equal blocks, left then right. [Prepare your data](https://brianyahoo.github.io/StaBLER/fitting.html).
+For your own data, call <code>stabler.fit(sc, fc)</code>. Rows in SC receive input from columns. Use a zero diagonal and match the parcel order in both matrices. The bilateral example has two equal blocks, left then right.
 
 ## Fitting options
 
@@ -58,7 +58,7 @@ python -m pip install 'StaBLER[plot]'
 stabler-demo --device cpu --quick --epochs 3 --save comparison.pdf
 ~~~
 
-Use the short demo to check your installation. The full acquisition in the first example reproduces the comparison above. [Simulation guide](https://brianyahoo.github.io/StaBLER/simulation.html).
+Use the short demo to check your installation. The full acquisition in the first example reproduces the comparison above.
 
 ## Method
 
@@ -68,10 +68,8 @@ Use the short demo to check your installation. The full acquisition in the first
 
 **Eigenmode reparameterization.** The rate and spatial profile of slow recovery determine the feedback and input needed to maintain the resting state. The stability conditions are local. Simulations test how closely the nonlinear circuit follows the prediction.
 
-[Equations and implementation](https://brianyahoo.github.io/StaBLER/method.html) · [Source modules](src/stabler)
-
 ## Data and scientific context
 
-The bundled example contains two derived group matrices from the Glasser360 cortical model of [Demirtaş et al. (2019)](https://doi.org/10.1016/j.neuron.2019.01.017), based on 334 Human Connectome Project participants. The normalized starting scaffold includes a 2% uniform off-diagonal component. The circuit follows [Deco et al. (2014)](https://doi.org/10.1523/JNEUROSCI.5068-13.2014). No participant records are bundled.
+The bundled example contains two derived group matrices from the Glasser360 cortical model of Demirtaş et al. (2019), based on 334 Human Connectome Project participants. The normalized starting scaffold includes a 2% uniform off-diagonal component. The circuit follows Deco et al. (2014). No participant records are bundled.
 
-When reporting results, include the [software version](https://github.com/BrianYahoo/StaBLER/tags), input provenance, SC setting, initialization, device and simulation protocol. For research use.
+When reporting results, include the software version, input provenance, SC setting, initialization, device and simulation protocol. For research use.
