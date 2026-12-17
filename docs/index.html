@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whole-brain models from resting‑state connectivity · StaBLER</title><meta name="description" content="Fit local circuitry and long-range coupling to functional connectivity. Predict the correlations near equilibrium, then simulate the nonlinear circuit to see how closely they agree.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="styles.css">
+<script defer src="index-data.js"></script><script defer src="guide.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">StaBLER</a>
+<span class="tag">v0.1.0</span><nav class="links"><a href="quickstart.html">Guide</a><a href="method.html">Method</a><a href="reference.html">API</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><button class="search">Search <kbd>/</kbd></button><button class="menu" aria-expanded="false">Menu</button></nav></div></header>
+<main id="main"><div class="hero"><div class="outer"><div><div class="kicker">STABLER　/　PYTHON LIBRARY</div><h1>Whole-brain models from resting‑state connectivity</h1><p>Fit local circuitry and long-range coupling to functional connectivity. Predict the correlations near equilibrium, then simulate the nonlinear circuit to see how closely they agree.</p><div class="actions"><a href="installation.html">Install StaBLER</a><a href="quickstart.html">Run the example →</a></div></div><img src="assets/field.svg" alt=""></div></div><div class="outer"><section><div class="items">
+<a class="item" href="installation.html"><span class="kicker">01　INSTALL</span><h3>Set up Python ↗</h3><p>Choose CPU or CUDA, install the package and check the environment.</p></a>
+<a class="item" href="quickstart.html"><span class="kicker">02　TUTORIAL</span><h3>Fit a cortical circuit ↗</h3><p>Start with two Glasser360 matrices. Compare the prediction to a full simulation.</p></a>
+<a class="item" href="reference.html"><span class="kicker">03　REFERENCE</span><h3>Explore the API ↗</h3><p>Look up initial conditions, optimizer settings and the fitted model.</p></a>
+</div></section><section class="example"><div><div class="kicker">A WORKED EXAMPLE</div><h2>One circuit, three views</h2>
+<p>The observations supply a target. The analytical prediction guides training. A separate simulation estimates FC from noisy BOLD signals.</p>
+<div class="snippet"><div>Python<button type="button">Copy</button></div><pre><code>import stabler
+
+sc, fc = stabler.example()
+model = stabler.fit(sc, fc, hemispheres=2, infer_sc=True)
+prediction = model.analytical_fc
+simulation = model.simulate(seed=1)</code></pre></div>
+</div><div>
+<div class="matrices"><div><img width="720" height="720" style="height:auto" src="assets/target.png" alt="Empirical connectivity matrix">Empirical</div><div><img width="720" height="720" style="height:auto" src="assets/analytical.png" alt="Analytical connectivity matrix">Analytical</div><div><img width="720" height="720" style="height:auto" src="assets/simulated.png" alt="Simulated connectivity matrix">Simulated</div></div><div class="scale"><div class="legend"></div>0　　FC　　1</div>
+<p class="caption">Glasser360 · Infer SC · seed 1. All three views use the same region order. Negative entries are clipped for display only.</p>
+</div></section></div></main>
+<footer><div class="outer"><span>StaBLER　·　Whole-brain modeling</span><span><a href="https://pypi.org/project/StaBLER/">PyPI</a>　 <a href="https://github.com/BrianYahoo/StaBLER/issues">Report an issue ↗</a></span></div></footer>
+<dialog aria-labelledby="searchtitle"><button aria-label="Close">✕</button><h2 id="searchtitle">Search the guide</h2><input aria-label="Search" placeholder="Try jitter, CUDA or simulate"><div class="hits"></div></dialog>
+</body></html>

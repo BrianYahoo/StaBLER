@@ -1,17 +1,24 @@
-# StaBLER
+<div align="center">
+  <img src="docs/assets/mark.svg" width="112" alt="StaBLER">
+  <h1>StaBLER</h1>
+  <p><strong>Efficient and Stable Whole-Brain Model Fitting via Block-Lyapunov<br>Adjoint Differentiation with Eigenmode Reparameterization</strong></p>
+  <p><a href="https://pypi.org/project/StaBLER/"><img src="https://img.shields.io/pypi/v/StaBLER?color=166962" alt="PyPI"></a> <img src="https://img.shields.io/badge/Python-3.10%2B-315771" alt="Python 3.10 and later"> <img src="https://img.shields.io/badge/PyTorch-CPU%20%7C%20CUDA-766285" alt="PyTorch on CPU or CUDA"></p>
+  <p><a href="https://brianyahoo.github.io/StaBLER/">Documentation</a> · <a href="#first-fit">First fit</a> · <a href="#method">Method</a> · <a href="https://brianyahoo.github.io/StaBLER/reference.html">API reference</a></p>
+</div>
 
-Fit a whole-brain excitatory–inhibitory circuit to functional connectivity (FC).
-StaBLER calculates BOLD correlations around a resting equilibrium, differentiates the stationary covariance with a Lyapunov adjoint and controls the slowest local recovery mode. Nonlinear simulations provide an independent estimate of FC.
+StaBLER estimates local circuit properties and long-range coupling from resting-state functional connectivity (FC). Supply a structural connectivity matrix (SC) and a target FC. The fitted model predicts FC analytically and can simulate the nonlinear circuit under new noise realizations.
 
-## Install
+| Empirical FC | Analytical FC | Simulated FC |
+| :---: | :---: | :---: |
+| ![Empirical group FC](docs/assets/target.png) | ![Stationary prediction](docs/assets/analytical.png) | ![Mean of 20 simulated FCs](docs/assets/simulated.png) |
+
+*Glasser360 · Infer SC.* The three matrices share the same regional order and display range. In this example, simulated FC correlated **0.968** with the observations and **0.992** with the analytical prediction. [Reproduce the comparison](https://brianyahoo.github.io/StaBLER/quickstart.html).
+
+## First fit
 
 ~~~sh
 python -m pip install StaBLER
 ~~~
-
-Python 3.10 or later and PyTorch are required. For CUDA, install the PyTorch build appropriate for your GPU. The fitting code runs in double precision. For the fast CUDA simulator on Linux, put a compatible CUDA toolkit with nvcc and a C++ compiler on PATH. The first simulation compiles a small kernel in the user cache. Without nvcc the portable PyTorch integrator runs on the selected device. A full acquisition takes considerably longer on CPU.
-
-## Fit and simulate
 
 ~~~python
 import stabler
@@ -19,40 +26,48 @@ import stabler
 sc, fc = stabler.example()
 model = stabler.fit(sc, fc, hemispheres=2, infer_sc=True)
 analytical = model.analytical_fc
-simulated = model.simulate(seed=7)
-print(model.best_epoch, model.parameters["rho"])
+simulated = model.simulate(seed=1)
 ~~~
 
-With your own matrices, call **stabler.fit(sc, fc)** directly. Both arrays must have the same parcel order. SC is nonnegative with zero diagonal, positive row sums and receiving areas on rows. FC is a finite, symmetric correlation matrix. Only distinct off-diagonal pairs enter the objective. Use hemispheres=2 for equal contiguous left and right blocks with separate global gains. The default uses a single gain.
+For your own arrays, start with **stabler.fit(sc, fc)**. Rows in SC receive input from columns. Use a zero diagonal and match the parcel order in both matrices. The bilateral example has two equal blocks, left then right. [Prepare your data](https://brianyahoo.github.io/StaBLER/fitting.html).
 
-**Fix SC** keeps relative structural weights fixed. **Infer SC** adjusts supported edges while preserving incoming mass. The model selects the lowest training loss over the initial state and all updates. Inspect model.history["r"] for correlations with empirical FC. model.parameters returns NumPy copies of gain, rho, mode, wee, wei, wie, drive, sigma_e, sigma_i and normalized sc. model.coordinates exposes the underlying log coordinates as torch tensors. model.predict() computes differentiable analytical FC at the current coordinates.
-
-## Control the fit
+| Choice | What changes |
+| --- | --- |
+| Fix SC (default) | Estimate regional parameters and global gain with relative projections fixed. |
+| Infer SC | Also redistribute supported incoming weights at fixed total structural input. |
+| Initial conditions | Use deterministic defaults, specify positive starting values or perturb selected coordinates with a seed. |
+| Device | Select CPU or CUDA explicitly, or let PyTorch select an available GPU. |
 
 ~~~python
 model = stabler.fit(
-    sc, fc, device="cpu", epochs=100, hemispheres=2,
-    initial={"gain": [0.5, 0.55], "decay": 0.3},
-    jitter={"wee": 0.05, "wei": 0.1}, seed=42,
+    sc, fc, hemispheres=2, infer_sc=True, device="cpu",
+    initial={"gain": [0.5, 0.55]}, jitter={"wee": 0.05}, seed=42,
 )
-short_fc, bold = model.simulate(
-    trials=3, frames=60, warmup_ms=5000, return_bold=True
-)
+print(model.best_epoch, model.parameters["rho"])
+print(model.history["r"][model.best_epoch])
 ~~~
 
-Initialization is deterministic by default. A scalar jitter perturbs all active coordinates with relative Gaussian noise. A dictionary perturbs only the named coordinates. A seed changes the draws only when noise is requested. Initial values are positive and supplied in linear units, including the relative amplitudes log_sigma (hemisphere × population × parcel) and the inferred multipliers log_weight (target × source). The other keys are gain, decay, profile, wee and wei. The default schedule uses 200 cosine-annealed Adam updates, local_lr=0.01, noise_lr=edge_lr=0.1 and a decay floor of 0.01 per second. Set progress=False separately for fitting and simulation to suppress terminal output.
-
-The full simulation integrates 20 trials at 1 ms per step. After 120 s of warm-up it records 1,200 frames at 720 ms intervals. The return value averages Pearson FC matrices computed separately within each trial. Optional BOLD output has axes trial, frame and region. The short example checks the interface only. CPU and CUDA use different random generators. Local stability does not ensure that every stochastic trajectory remains near the resting state.
-
-## Plot the three matrices
+A full simulation integrates 984,000 steps per trial. For a short installation check with a plot, use the optional plotting dependencies.
 
 ~~~sh
 python -m pip install 'StaBLER[plot]'
-stabler-demo --infer-sc --save comparison.pdf
+stabler-demo --device cpu --quick --epochs 3 --save comparison.pdf
 ~~~
 
-Use --device cpu --quick --epochs 3 for a short installation check. On machines with many CPU cores, start with OMP_NUM_THREADS=2 and MKL_NUM_THREADS=2 to reduce thread overhead for small matrices.
+The short demo checks the interface. For a scientific comparison, use the full acquisition in the first example. [Simulation guide](https://brianyahoo.github.io/StaBLER/simulation.html).
 
-## Example and methods
+## Method
 
-The only bundled data are two derived Glasser360 group matrices, based on the Human Connectome Project cohort in [Demirtaş et al., Neuron (2019)](https://doi.org/10.1016/j.neuron.2019.01.017). The starting scaffold includes a 2% uniform off-diagonal component and has normalized incoming mass. No participant records are distributed. The circuit follows [Deco et al. (2014)](https://doi.org/10.1523/JNEUROSCI.5068-13.2014). The implementation separates equilibrium coordinates, the covariance calculation, the optimizer and simulation. This software is intended for research.
+**Block-Lyapunov reduction.** Neural fluctuations drive the vascular response. Solving for neural covariance first and applying the vascular filter recovers the BOLD covariance of the linearized system without factoring the full joint system.
+
+**Adjoint implicit differentiation.** One adjoint collects the sensitivities of the fitting objective to all adjustable weights. The derivative follows from the stationary equation. The solver reuses matrix powers without reversing every numerical iteration.
+
+**Eigenmode reparameterization.** The rate and spatial profile of slow recovery determine the feedback and input needed to maintain the resting state. The stability conditions are local. Simulations test how closely the nonlinear circuit follows the prediction.
+
+[Equations and implementation](https://brianyahoo.github.io/StaBLER/method.html) · [Source modules](src/stabler)
+
+## Data and scientific context
+
+The bundled example contains two derived group matrices from the Glasser360 cortical model of [Demirtaş et al. (2019)](https://doi.org/10.1016/j.neuron.2019.01.017), based on 334 Human Connectome Project participants. The normalized starting scaffold includes a 2% uniform off-diagonal component. The circuit follows [Deco et al. (2014)](https://doi.org/10.1523/JNEUROSCI.5068-13.2014). No participant records are bundled.
+
+When reporting results, include the [software version](https://github.com/BrianYahoo/StaBLER/tags), input provenance, SC setting, initialization, device and simulation protocol. For research use.
