@@ -2,7 +2,7 @@
   <img src="docs/assets/mark.svg" width="86" alt="StaBLER">
   <h1>StaBLER</h1>
   <p><strong>Efficient and Stable Whole-Brain Model Fitting via Block-Lyapunov<br>Adjoint Differentiation with Eigenmode Reparameterization</strong></p>
-  <p>Boran Yang, Zhenyuan Jin, Xiaoyu Chen<sup>*</sup>, Douglas Zhou<sup>*</sup>, Songting Li<sup>*</sup></p>
+  <p>Boran Yang, Xiaoyu Chen, Zhenyuan Jin, Douglas Zhou<sup>*</sup>, Songting Li<sup>*</sup></p>
   <p><sub>School of Mathematical Sciences, MOE-LSC, and Institute of Natural Sciences<br>Shanghai Jiao Tong University, Shanghai 200240, China</sub></p>
   <p><img src="https://img.shields.io/pypi/v/StaBLER?color=166962" alt="PyPI"> <img src="https://img.shields.io/badge/Python-3.10%2B-315771" alt="Python 3.10 and later"> <img src="https://img.shields.io/badge/PyTorch-CPU%20%7C%20CUDA-766285" alt="PyTorch on CPU or CUDA"></p>
   <p><a href="https://brianyahoo.github.io/StaBLER/">Documentation</a></p>
@@ -80,8 +80,8 @@ When reporting results, include the software version, input provenance, SC setti
 
 The accompanying manuscript presents the derivation of StaBLER, compares fitting time and accuracy across cortical resolutions, and examines individual connectivity in the REST-meta-MDD cohort.
 
-<sup>*</sup> Correspondence and requests for materials should be addressed to Xiaoyu Chen, Douglas Zhou or Songting Li.
+<sup>*</sup> Correspondence and requests for materials should be addressed to Douglas Zhou or Songting Li.
 
-- **Xiaoyu Chen** — `xy_chen_1991@outlook.com`
+- **Boran Yang** — `bryan-g@sjtu.edu.cn` (software)
 - **Douglas Zhou** — `zdz@sjtu.edu.cn`
 - **Songting Li** — `songting@sjtu.edu.cn`
