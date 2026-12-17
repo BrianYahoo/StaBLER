@@ -1,35 +1,35 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install StaBLER · StaBLER</title><meta name="description" content="Start with Python 3.10 or later. The same package runs on CPU and CUDA. Only the plotting demo needs Matplotlib.">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="styles.css">
-<script defer src="index-data.js"></script><script defer src="guide.js"></script></head><body>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Installation — StaBLER 0.1.0</title><meta content="StaBLER requires Python 3.10 or later. The base installation includes the dependencies for fitting and simulation. To run the plotting examples, install the plot extra." name="description"/>
+<link href="assets/mark.svg" rel="icon"/><link href="styles.css" rel="stylesheet"/>
+<script defer="" src="index-data.js"></script><script defer="" src="guide.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="bar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">StaBLER</a>
-<span class="tag">v0.1.0</span><nav class="links"><a href="quickstart.html">Guide</a><a href="method.html">Method</a><a href="reference.html">API</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><button class="search">Search <kbd>/</kbd></button><button class="menu" aria-expanded="false">Menu</button></nav></div></header>
-<div class="shell"><aside id="nav" class="sidebar"><div class="eyebrow">USER GUIDE</div><a class="" href="index.html">Overview</a><a class="active" href="installation.html">Installation</a><a class="" href="quickstart.html">First fit</a><a class="" href="fitting.html">Your own data</a><a class="" href="simulation.html">Simulation</a><div class="eyebrow">RESOURCES</div><a class="" href="method.html">Method</a><a class="" href="reference.html">API reference</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><a href="https://pypi.org/project/StaBLER/">PyPI ↗</a></aside><main id="main"><div class="pageid">STABLER　/　INSTALLATION</div><h1>Install StaBLER</h1><p class="lede">Start with Python 3.10 or later. The same package runs on CPU and CUDA. Only the plotting demo needs Matplotlib.</p><h2 id="environment">Create an environment</h2>
+<header><div class="bar"><a class="brand" href="index.html"><img alt="" src="assets/mark.svg"/>StaBLER</a>
+<span class="tag">0.1.0</span><nav class="links"><a href="installation.html">Install</a><a href="quickstart.html">User guide</a><a href="reference.html">API reference</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><button class="search">Search <kbd>/</kbd></button><button aria-expanded="false" class="menu">Menu</button></nav></div></header>
+<div class="shell"><aside class="sidebar" id="nav"><div class="eyebrow">User guide</div><a class="" href="index.html">Overview</a><a class="active" href="installation.html">Installation</a><a class="" href="quickstart.html">First fit</a><a class="" href="fitting.html">Your own data</a><a class="" href="simulation.html">Simulation</a><a class="" href="method.html">Method</a><div class="eyebrow">API reference</div><a class="" href="reference.html">Overview</a><a class="" href="example.html">stabler.example</a><a class="" href="fit.html">stabler.fit</a><a class="" href="model.html">stabler.Model</a><a class="" href="simulate.html">Model.simulate</a></aside><main id="main"><div class="crumb"><a href="index.html">StaBLER</a> / Installation</div>
+<h1>Installation</h1><p>StaBLER requires Python 3.10 or later. The base installation includes the dependencies for fitting and simulation. To run the plotting examples, install the plot extra.</p><h2 id="environment">Create an environment<a aria-label="Link to section" class="headerlink" href="#environment">#</a></h2>
 <p>In a terminal, choose a fresh working directory. A virtual environment keeps the scientific dependencies together.</p>
-<div class="snippet"><div>Shell · macOS and Linux<button type="button">Copy</button></div><pre><code>python -m venv .venv
+<div class="lang">Shell · macOS and Linux</div><div class="snippet"><div><button type="button">Copy</button></div><pre><code>python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip</code></pre></div>
-<div class="snippet"><div>PowerShell · activation<button type="button">Copy</button></div><pre><code>.venv\Scripts\Activate.ps1</code></pre></div>
-<h2 id="cpu">CPU installation</h2>
-<div class="snippet"><div>Shell<button type="button">Copy</button></div><pre><code>python -m pip install StaBLER</code></pre></div>
+<div class="lang">PowerShell · activation</div><div class="snippet"><div><button type="button">Copy</button></div><pre><code>.venv\Scripts\Activate.ps1</code></pre></div>
+<h2 id="cpu">CPU installation<a aria-label="Link to section" class="headerlink" href="#cpu">#</a></h2>
+<div class="lang">Shell</div><div class="snippet"><div><button type="button">Copy</button></div><pre><code>python -m pip install StaBLER</code></pre></div>
 <p>The base installation provides NumPy, SciPy, PyTorch and Rich. Use <code>device="cpu"</code> to select CPU even on a GPU workstation. On a many-core machine, try setting <code>OMP_NUM_THREADS=2</code> and <code>MKL_NUM_THREADS=2</code> before starting Python if small matrices run slowly.</p>
-<h2 id="cuda">CUDA installation</h2>
+<h2 id="cuda">CUDA installation<a aria-label="Link to section" class="headerlink" href="#cuda">#</a></h2>
 <p>Install the <a href="https://pytorch.org/get-started/locally/">PyTorch build for your CUDA platform</a> in this environment first, then install StaBLER. Verify that Python can see the intended device.</p>
-<div class="snippet"><div>Shell<button type="button">Copy</button></div><pre><code>python -m pip install StaBLER
-python -c &quot;import torch; print(torch.cuda.is_available())&quot;</code></pre></div>
+<div class="lang">Shell</div><div class="snippet"><div><button type="button">Copy</button></div><pre><code>python -m pip install StaBLER
+python -c "import torch; print(torch.cuda.is_available())"</code></pre></div>
 <p>Fitting uses PyTorch. The fused CUDA simulator additionally needs a compatible CUDA toolkit and C++ compiler on Linux. Check <code>nvcc --version</code>. On first use it compiles a kernel under <code>~/.cache/stabler</code>. If nvcc is absent, simulation uses the portable PyTorch implementation on the selected device.</p>
-<h2 id="check">Check your installation</h2>
-<div class="snippet"><div>Python<button type="button">Copy</button></div><pre><code>import stabler
+<h2 id="check">Check your installation<a aria-label="Link to section" class="headerlink" href="#check">#</a></h2>
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code><span class="kw">import</span> stabler
 
 sc, fc = stabler.example()
 print(stabler.__version__, sc.shape, fc.shape)</code></pre></div>
 <div class="note">Expected for this release　<code>0.1.0 (360, 360) (360, 360)</code></div>
 <p>For a short end-to-end check that also generates a plot, install the optional plotting extra. The quick setting uses a shortened acquisition.</p>
-<div class="snippet"><div>Shell<button type="button">Copy</button></div><pre><code>python -m pip install &quot;StaBLER[plot]&quot;
+<div class="lang">Shell</div><div class="snippet"><div><button type="button">Copy</button></div><pre><code>python -m pip install "StaBLER[plot]"
 stabler-demo --device cpu --quick --epochs 3 --save comparison.pdf</code></pre></div>
-<nav class="pager"><a href="index.html">← Overview</a><a href="quickstart.html">First fit →</a></nav></main><aside class="toc"><div class="eyebrow">ON THIS PAGE</div><a href="#environment">Create an environment</a><a href="#cpu">CPU installation</a><a href="#cuda">CUDA installation</a><a href="#check">Check your installation</a></aside></div>
-<footer><div class="outer"><span>StaBLER　·　Whole-brain modeling</span><span><a href="https://pypi.org/project/StaBLER/">PyPI</a>　 <a href="https://github.com/BrianYahoo/StaBLER/issues">Report an issue ↗</a></span></div></footer>
-<dialog aria-labelledby="searchtitle"><button aria-label="Close">✕</button><h2 id="searchtitle">Search the guide</h2><input aria-label="Search" placeholder="Try jitter, CUDA or simulate"><div class="hits"></div></dialog>
-</body></html>
+<nav class="pager"><a href="index.html">← Overview</a><a href="quickstart.html">First fit →</a></nav></main><aside class="toc"><div class="eyebrow">On this page</div><a href="#environment">Create an environment</a><a href="#cpu">CPU installation</a><a href="#cuda">CUDA installation</a><a href="#check">Check your installation</a></aside></div>
+<footer><div class="outer"><span>StaBLER　·　Whole-brain modeling</span><span><a href="https://pypi.org/project/StaBLER/">PyPI</a>　 <a href="https://github.com/BrianYahoo/StaBLER/issues">Report an issue ↗</a></span></div></footer><dialog aria-labelledby="searchtitle"><button aria-label="Close">✕</button><h2 id="searchtitle">Search the guide<a aria-label="Link to section" class="headerlink" href="#searchtitle">#</a><a aria-label="Link to section" class="headerlink" href="#searchtitle">#</a></h2><input aria-label="Search" placeholder="Try jitter, CUDA or simulate"/><div class="hits"></div></dialog></body></html>

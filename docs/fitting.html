@@ -1,41 +1,41 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fit your own connectivity matrices · StaBLER</title><meta name="description" content="The fitting function takes two matrices. Data loading and parcel alignment are separate from training.">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="styles.css">
-<script defer src="index-data.js"></script><script defer src="guide.js"></script></head><body>
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="bar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">StaBLER</a>
-<span class="tag">v0.1.0</span><nav class="links"><a href="quickstart.html">Guide</a><a href="method.html">Method</a><a href="reference.html">API</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><button class="search">Search <kbd>/</kbd></button><button class="menu" aria-expanded="false">Menu</button></nav></div></header>
-<div class="shell"><aside id="nav" class="sidebar"><div class="eyebrow">USER GUIDE</div><a class="" href="index.html">Overview</a><a class="" href="installation.html">Installation</a><a class="" href="quickstart.html">First fit</a><a class="active" href="fitting.html">Your own data</a><a class="" href="simulation.html">Simulation</a><div class="eyebrow">RESOURCES</div><a class="" href="method.html">Method</a><a class="" href="reference.html">API reference</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><a href="https://pypi.org/project/StaBLER/">PyPI ↗</a></aside><main id="main"><div class="pageid">STABLER　/　YOUR OWN DATA</div><h1>Fit your own connectivity matrices</h1><p class="lede">The fitting function takes two matrices. Data loading and parcel alignment are separate from training.</p><h2 id="inputs">Check the matrix convention</h2>
-<div class="scroll"><table><thead><tr><th>Input</th><th>Expected values</th></tr></thead><tbody><tr><td>SC</td><td>Nonnegative N × N array. Row i receives from column j. Each row needs positive mass and the diagonal must be zero.</td></tr><tr><td>FC</td><td>Finite symmetric N × N array with entries between −1 and 1. The distinct off-diagonal values must vary.</td></tr><tr><td>Order</td><td>Use identical parcels in identical order on both axes of both matrices. At least three areas are required.</td></tr></tbody></table></div>
-<div class="snippet"><div>Python<button type="button">Copy</button></div><pre><code>import numpy as np
-import stabler
+<!DOCTYPE html>
 
-sc = np.load(&quot;sc.npy&quot;, allow_pickle=False)
-fc = np.load(&quot;fc.npy&quot;, allow_pickle=False)
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Fitting your own data — StaBLER 0.1.0</title><meta content="Use stabler.fit with a structural connectivity matrix and a target functional connectivity matrix. Arrange both matrices in the same parcel order before fitting." name="description"/>
+<link href="assets/mark.svg" rel="icon"/><link href="styles.css" rel="stylesheet"/>
+<script defer="" src="index-data.js"></script><script defer="" src="guide.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="index.html"><img alt="" src="assets/mark.svg"/>StaBLER</a>
+<span class="tag">0.1.0</span><nav class="links"><a href="installation.html">Install</a><a href="quickstart.html">User guide</a><a href="reference.html">API reference</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><button class="search">Search <kbd>/</kbd></button><button aria-expanded="false" class="menu">Menu</button></nav></div></header>
+<div class="shell"><aside class="sidebar" id="nav"><div class="eyebrow">User guide</div><a class="" href="index.html">Overview</a><a class="" href="installation.html">Installation</a><a class="" href="quickstart.html">First fit</a><a class="active" href="fitting.html">Your own data</a><a class="" href="simulation.html">Simulation</a><a class="" href="method.html">Method</a><div class="eyebrow">API reference</div><a class="" href="reference.html">Overview</a><a class="" href="example.html">stabler.example</a><a class="" href="fit.html">stabler.fit</a><a class="" href="model.html">stabler.Model</a><a class="" href="simulate.html">Model.simulate</a></aside><main id="main"><div class="crumb"><a href="index.html">StaBLER</a> / Your own data</div>
+<h1>Fitting your own data</h1><p>Use stabler.fit with a structural connectivity matrix and a target functional connectivity matrix. Arrange both matrices in the same parcel order before fitting.</p><h2 id="inputs">Check the matrix convention<a aria-label="Link to section" class="headerlink" href="#inputs">#</a></h2>
+<div class="scroll"><table><thead><tr><th>Input</th><th>Expected values</th></tr></thead><tbody><tr><td>SC</td><td>Nonnegative N × N array. Row i receives from column j. Each row needs positive mass and the diagonal must be zero.</td></tr><tr><td>FC</td><td>Finite symmetric N × N array with entries between −1 and 1. The distinct off-diagonal values must vary.</td></tr><tr><td>Order</td><td>Use identical parcels in identical order on both axes of both matrices. At least three areas are required.</td></tr></tbody></table></div>
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> stabler
+
+sc = np.load(<span class="str">"sc.npy"</span>, allow_pickle=<span class="kw">False</span>)
+fc = np.load(<span class="str">"fc.npy"</span>, allow_pickle=<span class="kw">False</span>)
 model = stabler.fit(sc, fc)</code></pre></div>
 <div class="note">If your SC uses source rows, transpose it once. For a bilateral fit with two equal, contiguous hemispheres, pass <code>hemispheres=2</code>. The default treats all regions as one group.</div>
-<h2 id="settings">Fix SC or Infer SC</h2>
+<h2 id="settings">Fix SC or Infer SC<a aria-label="Link to section" class="headerlink" href="#settings">#</a></h2>
 <p>Fix SC estimates local properties and the gain of each group. With Infer SC, the optimizer also redistributes the weights of existing connections. Structural zeros remain zero. Incoming structural mass is conserved under the model normalization.</p>
-<div class="snippet"><div>Python<button type="button">Copy</button></div><pre><code>fixed = stabler.fit(sc, fc, infer_sc=False)
-inferred = stabler.fit(sc, fc, infer_sc=True)
-weights = inferred.parameters[&quot;sc&quot;]</code></pre></div>
-<h2 id="start">Set the initial state</h2>
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code>fixed = stabler.fit(sc, fc, infer_sc=<span class="kw">False</span>)
+inferred = stabler.fit(sc, fc, infer_sc=<span class="kw">True</span>)
+weights = inferred.parameters[<span class="str">"sc"</span>]</code></pre></div>
+<h2 id="start">Set the initial state<a aria-label="Link to section" class="headerlink" href="#start">#</a></h2>
 <p>Pass positive values in linear units. The names <code>log_sigma</code> and <code>log_weight</code> refer to the internal coordinates. Their initial values are also supplied in linear units.</p>
-<div class="snippet"><div>Python<button type="button">Copy</button></div><pre><code>model = stabler.fit(
-    sc, fc, infer_sc=True,
-    initial={&quot;gain&quot;: 0.55, &quot;decay&quot;: 0.3},
-    jitter={&quot;wee&quot;: 0.05, &quot;log_weight&quot;: 0.1},
-    seed=42,
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code>model = stabler.fit(
+    sc, fc, infer_sc=<span class="kw">True</span>,
+    initial={<span class="str">"gain"</span>: <span class="num">0.55</span>, <span class="str">"decay"</span>: <span class="num">0.3</span>},
+    jitter={<span class="str">"wee"</span>: <span class="num">0.05</span>, <span class="str">"log_weight"</span>: <span class="num">0.1</span>},
+    seed=<span class="num">42</span>,
 )</code></pre></div>
 <p>Here recurrent excitation receives a relative Gaussian perturbation with standard deviation 5%, and supported projections receive 10%. Other coordinates keep their initial values. A scalar jitter applies to every active family. With no jitter, changing the fitting seed leaves the starting circuit unchanged.</p>
-<h2 id="inspect">Inspect and save the result</h2>
-<div class="snippet"><div>Python<button type="button">Copy</button></div><pre><code>print(model.parameters[&quot;rho&quot;])
-print(model.parameters[&quot;sigma_e&quot;].shape)
-np.savez(&quot;fit.npz&quot;, analytical=model.analytical_fc,
-         history_r=model.history[&quot;r&quot;], **model.parameters)</code></pre></div>
+<h2 id="inspect">Inspect and save the result<a aria-label="Link to section" class="headerlink" href="#inspect">#</a></h2>
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code>print(model.parameters[<span class="str">"rho"</span>])
+print(model.parameters[<span class="str">"sigma_e"</span>].shape)
+np.savez(<span class="str">"fit.npz"</span>, analytical=model.analytical_fc,
+         history_r=model.history[<span class="str">"r"</span>], **model.parameters)</code></pre></div>
 <p>This saves physical parameters and predictions for analysis. To reproduce the optimization, also record your input matrices, software version, device, seeds and fitting arguments.</p>
-<nav class="pager"><a href="quickstart.html">← First fit</a><a href="simulation.html">Simulation →</a></nav></main><aside class="toc"><div class="eyebrow">ON THIS PAGE</div><a href="#inputs">Check the matrix convention</a><a href="#settings">Fix SC or Infer SC</a><a href="#start">Set the initial state</a><a href="#inspect">Inspect and save the result</a></aside></div>
-<footer><div class="outer"><span>StaBLER　·　Whole-brain modeling</span><span><a href="https://pypi.org/project/StaBLER/">PyPI</a>　 <a href="https://github.com/BrianYahoo/StaBLER/issues">Report an issue ↗</a></span></div></footer>
-<dialog aria-labelledby="searchtitle"><button aria-label="Close">✕</button><h2 id="searchtitle">Search the guide</h2><input aria-label="Search" placeholder="Try jitter, CUDA or simulate"><div class="hits"></div></dialog>
-</body></html>
+<nav class="pager"><a href="quickstart.html">← First fit</a><a href="simulation.html">Simulation →</a></nav></main><aside class="toc"><div class="eyebrow">On this page</div><a href="#inputs">Check the matrix convention</a><a href="#settings">Fix SC or Infer SC</a><a href="#start">Set the initial state</a><a href="#inspect">Inspect and save the result</a></aside></div>
+<footer><div class="outer"><span>StaBLER　·　Whole-brain modeling</span><span><a href="https://pypi.org/project/StaBLER/">PyPI</a>　 <a href="https://github.com/BrianYahoo/StaBLER/issues">Report an issue ↗</a></span></div></footer><dialog aria-labelledby="searchtitle"><button aria-label="Close">✕</button><h2 id="searchtitle">Search the guide<a aria-label="Link to section" class="headerlink" href="#searchtitle">#</a><a aria-label="Link to section" class="headerlink" href="#searchtitle">#</a></h2><input aria-label="Search" placeholder="Try jitter, CUDA or simulate"/><div class="hits"></div></dialog></body></html>

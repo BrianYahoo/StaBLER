@@ -1,54 +1,54 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fit the Glasser360 circuit · StaBLER</title><meta name="description" content="This example follows one circuit from its anatomical scaffold to a prediction of functional connectivity (FC) and an independent simulation.">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="styles.css">
-<script defer src="index-data.js"></script><script defer src="guide.js"></script></head><body>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Fitting a whole-brain model — StaBLER 0.1.0</title><meta content="In this tutorial, we fit a cortical model to a group FC matrix and compare the analytical prediction with the result of a nonlinear simulation." name="description"/>
+<link href="assets/mark.svg" rel="icon"/><link href="styles.css" rel="stylesheet"/>
+<script defer="" src="index-data.js"></script><script defer="" src="guide.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="bar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">StaBLER</a>
-<span class="tag">v0.1.0</span><nav class="links"><a href="quickstart.html">Guide</a><a href="method.html">Method</a><a href="reference.html">API</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><button class="search">Search <kbd>/</kbd></button><button class="menu" aria-expanded="false">Menu</button></nav></div></header>
-<div class="shell"><aside id="nav" class="sidebar"><div class="eyebrow">USER GUIDE</div><a class="" href="index.html">Overview</a><a class="" href="installation.html">Installation</a><a class="active" href="quickstart.html">First fit</a><a class="" href="fitting.html">Your own data</a><a class="" href="simulation.html">Simulation</a><div class="eyebrow">RESOURCES</div><a class="" href="method.html">Method</a><a class="" href="reference.html">API reference</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><a href="https://pypi.org/project/StaBLER/">PyPI ↗</a></aside><main id="main"><div class="pageid">STABLER　/　FIRST FIT</div><h1>Fit the Glasser360 circuit</h1><p class="lede">This example follows one circuit from its anatomical scaffold to a prediction of functional connectivity (FC) and an independent simulation.</p><h2 id="load">Load the observation and scaffold</h2>
+<header><div class="bar"><a class="brand" href="index.html"><img alt="" src="assets/mark.svg"/>StaBLER</a>
+<span class="tag">0.1.0</span><nav class="links"><a href="installation.html">Install</a><a href="quickstart.html">User guide</a><a href="reference.html">API reference</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><button class="search">Search <kbd>/</kbd></button><button aria-expanded="false" class="menu">Menu</button></nav></div></header>
+<div class="shell"><aside class="sidebar" id="nav"><div class="eyebrow">User guide</div><a class="" href="index.html">Overview</a><a class="" href="installation.html">Installation</a><a class="active" href="quickstart.html">First fit</a><a class="" href="fitting.html">Your own data</a><a class="" href="simulation.html">Simulation</a><a class="" href="method.html">Method</a><div class="eyebrow">API reference</div><a class="" href="reference.html">Overview</a><a class="" href="example.html">stabler.example</a><a class="" href="fit.html">stabler.fit</a><a class="" href="model.html">stabler.Model</a><a class="" href="simulate.html">Model.simulate</a></aside><main id="main"><div class="crumb"><a href="index.html">StaBLER</a> / First fit</div>
+<h1>Fitting a whole-brain model</h1><p>In this tutorial, we fit a cortical model to a group FC matrix and compare the analytical prediction with the result of a nonlinear simulation.</p><h2 id="load">Load the observation and scaffold<a aria-label="Link to section" class="headerlink" href="#load">#</a></h2>
 <p>The example pairs group FC with a structural connectivity (SC) matrix. Both follow the same order, with 180 left-hemisphere areas followed by 180 right-hemisphere areas.</p>
-<div class="snippet"><div>Python<button type="button">Copy</button></div><pre><code>import numpy as np
-import stabler
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> stabler
 
 sc, fc = stabler.example()</code></pre></div>
-<h2 id="fit">Estimate the circuit</h2>
+<h2 id="fit">Estimate the circuit<a aria-label="Link to section" class="headerlink" href="#fit">#</a></h2>
 <p>Set <code>hemispheres=2</code> for separate gains on the two sides. Enable <code>infer_sc</code> to redistribute the structural weights reaching each area. Omit it to keep their relative strengths fixed.</p>
-<div class="snippet"><div>Python<button type="button">Copy</button></div><pre><code>model = stabler.fit(sc, fc, hemispheres=2, infer_sc=True)
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code>model = stabler.fit(sc, fc, hemispheres=<span class="num">2</span>, infer_sc=<span class="kw">True</span>)
 analytical = model.analytical_fc
-print(model.best_epoch, model.parameters[&quot;gain&quot;])</code></pre></div>
+print(model.best_epoch, model.parameters[<span class="str">"gain"</span>])</code></pre></div>
 <p>The optimizer evaluates the starting circuit and 200 updates. The model retains the circuit with the lowest training loss. You can inspect the entire trajectory without running a simulation.</p>
-<div class="snippet"><div>Python<button type="button">Copy</button></div><pre><code>best = model.best_epoch
-print(model.history[&quot;loss&quot;][best], model.history[&quot;r&quot;][best])</code></pre></div>
-<h2 id="simulate">Compare with nonlinear dynamics</h2>
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code>best = model.best_epoch
+print(model.history[<span class="str">"loss"</span>][best], model.history[<span class="str">"r"</span>][best])</code></pre></div>
+<h2 id="simulate">Compare with nonlinear dynamics<a aria-label="Link to section" class="headerlink" href="#simulate">#</a></h2>
 <p>Pass a seed for the independent stochastic trials. A full simulation on CPU can take tens of minutes. For a quick check, see <a href="simulation.html#short">short recordings</a>.</p>
-<div class="snippet"><div>Python<button type="button">Copy</button></div><pre><code>simulated = model.simulate(seed=1)
-edges = np.triu_indices(len(fc), k=1)
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code>simulated = model.simulate(seed=<span class="num">1</span>)
+edges = np.triu_indices(len(fc), k=<span class="num">1</span>)
 
-def agreement(a, b):
-    return np.corrcoef(a[edges], b[edges])[0, 1]
+<span class="kw">def</span> agreement(a, b):
+    <span class="kw">return</span> np.corrcoef(a[edges], b[edges])[<span class="num">0</span>, <span class="num">1</span>]
 
 print(agreement(simulated, fc))
 print(agreement(simulated, analytical))</code></pre></div>
-<div class="matrices"><div><img width="720" height="720" style="height:auto" src="assets/target.png" alt="Empirical connectivity matrix">Empirical</div><div><img width="720" height="720" style="height:auto" src="assets/analytical.png" alt="Analytical connectivity matrix">Analytical</div><div><img width="720" height="720" style="height:auto" src="assets/simulated.png" alt="Simulated connectivity matrix">Simulated</div></div><div class="scale"><div class="legend"></div>0　　FC　　1</div>
+<div class="matrices"><div><img alt="Empirical connectivity matrix" height="720" src="assets/target.png" style="height:auto" width="720"/>Empirical</div><div><img alt="Analytical connectivity matrix" height="720" src="assets/analytical.png" style="height:auto" width="720"/>Analytical</div><div><img alt="Simulated connectivity matrix" height="720" src="assets/simulated.png" style="height:auto" width="720"/>Simulated</div></div><div class="scale"><div class="legend"></div>0　　FC　　1</div>
 <p class="caption">Glasser360 · Infer SC · seed 1. All three views use the same region order. Negative entries are clipped for display only.</p>
 <div class="scroll"><table><thead><tr><th>Comparison</th><th>Pearson r</th><th>Interpretation</th></tr></thead><tbody><tr><td>Analytical vs empirical</td><td>0.976</td><td>Agreement at the selected training solution</td></tr><tr><td>Simulated vs empirical</td><td>0.968</td><td>Reconstruction after nonlinear simulation</td></tr><tr><td>Simulated vs analytical</td><td>0.992</td><td>Agreement between the two predictions</td></tr></tbody></table></div>
 <p>These values come from a Glasser360 run on an A100 using version 0.1.0 with the default initialization. The two comparisons involving simulation depend on the random stream. CPU and CUDA use different generators.</p>
-<h2 id="plot">Plot the matrices</h2>
+<h2 id="plot">Plot the matrices<a aria-label="Link to section" class="headerlink" href="#plot">#</a></h2>
 <p>Install the plotting extra, then run the following in the same Python session.</p>
-<div class="snippet"><div>Python<button type="button">Copy</button></div><pre><code>import matplotlib.pyplot as plt
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
 
-fig, axes = plt.subplots(1, 3, figsize=(10, 3), layout=&quot;constrained&quot;)
-for ax, title, data in zip(axes, [&quot;Empirical&quot;, &quot;Analytical&quot;, &quot;Simulated&quot;],
+fig, axes = plt.subplots(<span class="num">1</span>, <span class="num">3</span>, figsize=(<span class="num">10</span>, <span class="num">3</span>), layout=<span class="str">"constrained"</span>)
+<span class="kw">for</span> ax, title, data <span class="kw">in</span> zip(axes, [<span class="str">"Empirical"</span>, <span class="str">"Analytical"</span>, <span class="str">"Simulated"</span>],
                            [fc, analytical, simulated]):
-    im = ax.imshow(data, vmin=0, vmax=1, cmap=&quot;viridis&quot;)
+    im = ax.imshow(data, vmin=<span class="num">0</span>, vmax=<span class="num">1</span>, cmap=<span class="str">"viridis"</span>)
     ax.set_title(title)
     ax.set_axis_off()
-fig.colorbar(im, ax=axes, label=&quot;FC&quot;)
-fig.savefig(&quot;comparison.pdf&quot;, dpi=300)</code></pre></div>
-<h2 id="source">Example provenance</h2>
+fig.colorbar(im, ax=axes, label=<span class="str">"FC"</span>)
+fig.savefig(<span class="str">"comparison.pdf"</span>, dpi=<span class="num">300</span>)</code></pre></div>
+<h2 id="source">Example provenance<a aria-label="Link to section" class="headerlink" href="#source">#</a></h2>
 <p>The Glasser360 example uses two group matrices derived from <a href="https://doi.org/10.1016/j.neuron.2019.01.017">Demirtaş et al., Neuron (2019)</a>, based on 334 Human Connectome Project participants. The normalized scaffold includes a 2% uniform off-diagonal component. No participant data are needed to run the example.</p>
-<nav class="pager"><a href="installation.html">← Installation</a><a href="fitting.html">Your own data →</a></nav></main><aside class="toc"><div class="eyebrow">ON THIS PAGE</div><a href="#load">Load the observation and scaffold</a><a href="#fit">Estimate the circuit</a><a href="#simulate">Compare with nonlinear dynamics</a><a href="#plot">Plot the matrices</a><a href="#source">Example provenance</a></aside></div>
-<footer><div class="outer"><span>StaBLER　·　Whole-brain modeling</span><span><a href="https://pypi.org/project/StaBLER/">PyPI</a>　 <a href="https://github.com/BrianYahoo/StaBLER/issues">Report an issue ↗</a></span></div></footer>
-<dialog aria-labelledby="searchtitle"><button aria-label="Close">✕</button><h2 id="searchtitle">Search the guide</h2><input aria-label="Search" placeholder="Try jitter, CUDA or simulate"><div class="hits"></div></dialog>
-</body></html>
+<nav class="pager"><a href="installation.html">← Installation</a><a href="fitting.html">Your own data →</a></nav></main><aside class="toc"><div class="eyebrow">On this page</div><a href="#load">Load the observation and scaffold</a><a href="#fit">Estimate the circuit</a><a href="#simulate">Compare with nonlinear dynamics</a><a href="#plot">Plot the matrices</a><a href="#source">Example provenance</a></aside></div>
+<footer><div class="outer"><span>StaBLER　·　Whole-brain modeling</span><span><a href="https://pypi.org/project/StaBLER/">PyPI</a>　 <a href="https://github.com/BrianYahoo/StaBLER/issues">Report an issue ↗</a></span></div></footer><dialog aria-labelledby="searchtitle"><button aria-label="Close">✕</button><h2 id="searchtitle">Search the guide<a aria-label="Link to section" class="headerlink" href="#searchtitle">#</a><a aria-label="Link to section" class="headerlink" href="#searchtitle">#</a></h2><input aria-label="Search" placeholder="Try jitter, CUDA or simulate"/><div class="hits"></div></dialog></body></html>

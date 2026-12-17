@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Model.simulate — StaBLER 0.1.0</title><meta content="Estimate functional connectivity from nonlinear simulations of a fitted circuit." name="description"/>
+<link href="assets/mark.svg" rel="icon"/><link href="styles.css" rel="stylesheet"/>
+<script defer="" src="index-data.js"></script><script defer="" src="guide.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="index.html"><img alt="" src="assets/mark.svg"/>StaBLER</a>
+<span class="tag">0.1.0</span><nav class="links"><a href="installation.html">Install</a><a href="quickstart.html">User guide</a><a href="reference.html">API reference</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><button class="search">Search <kbd>/</kbd></button><button aria-expanded="false" class="menu">Menu</button></nav></div></header>
+<div class="shell"><aside class="sidebar" id="nav"><div class="eyebrow">User guide</div><a class="" href="index.html">Overview</a><a class="" href="installation.html">Installation</a><a class="" href="quickstart.html">First fit</a><a class="" href="fitting.html">Your own data</a><a class="" href="simulation.html">Simulation</a><a class="" href="method.html">Method</a><div class="eyebrow">API reference</div><a class="" href="reference.html">Overview</a><a class="" href="example.html">stabler.example</a><a class="" href="fit.html">stabler.fit</a><a class="" href="model.html">stabler.Model</a><a class="active" href="simulate.html">Model.simulate</a></aside><main id="main"><div class="crumb"><a href="index.html">StaBLER</a> / <a href="reference.html">API reference</a> / Model.simulate</div>
+<h1>Model.simulate</h1><div class="sig"><code>Model.simulate(*, trials=20, frames=1200, warmup_ms=120000, tr_ms=720, step_ms=1, seed=1, progress=True, return_bold=False)</code> <a href="https://github.com/BrianYahoo/StaBLER/blob/v0.1.0/src/stabler/api.py">[source]</a></div><p>Estimate functional connectivity from nonlinear simulations of a fitted circuit.</p><h2 id="parameters">Parameters<a aria-label="Link to section" class="headerlink" href="#parameters">#</a></h2>
+<dl class="fields">
+<dt><strong>trials</strong> <span>int, optional</span></dt><dd>Number of independent trajectories, at least 1. Default 20.</dd>
+<dt><strong>frames</strong> <span>int, optional</span></dt><dd>Number of retained frames per trajectory, at least 3. Default 1200.</dd>
+<dt><strong>warmup_ms</strong> <span>int, optional</span></dt><dd>Duration discarded before sampling, in milliseconds. Default 120000.</dd>
+<dt><strong>tr_ms</strong> <span>int, optional</span></dt><dd>Interval between BOLD frames, in milliseconds. Default 720.</dd>
+<dt><strong>step_ms</strong> <span>int, optional</span></dt><dd>Integration step in milliseconds. A positive divisor of both warmup_ms and tr_ms. Default 1.</dd>
+<dt><strong>seed</strong> <span>int, optional</span></dt><dd>Random seed for the simulation in [0, 2⁶³). Independent of the initialization seed. Default 1.</dd>
+<dt><strong>progress</strong> <span>bool, optional</span></dt><dd>Show progress on interactive terminals. Default True.</dd>
+<dt><strong>return_bold</strong> <span>bool, optional</span></dt><dd>If True, return the BOLD time series in addition to FC. Default False.</dd>
+</dl>
+<h2 id="returns">Returns<a aria-label="Link to section" class="headerlink" href="#returns">#</a></h2>
+<dl class="fields">
+<dt><strong>fc</strong> <span>ndarray of shape (N, N)</span></dt><dd>Arithmetic mean of the within-trial Pearson correlation matrices.</dd>
+<dt><strong>bold</strong> <span>ndarray of shape (trials, frames, N)</span></dt><dd>Returned only when return_bold is True. The first sample occurs one sampling interval after the warm-up.</dd>
+</dl>
+<h2 id="notes">Notes<a aria-label="Link to section" class="headerlink" href="#notes">#</a></h2>
+<p>CPU and CUDA use different random streams. For the recording protocol and verification of trial averaging, see <a href="simulation.html">Simulating BOLD signals</a>.</p>
+<h2 id="examples">Examples<a aria-label="Link to section" class="headerlink" href="#examples">#</a></h2>
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code><span class="kw">import</span> stabler
+sc, fc = stabler.example()
+model = stabler.fit(sc, fc, hemispheres=<span class="num">2</span>, infer_sc=<span class="kw">True</span>)
+simulated, bold = model.simulate(seed=<span class="num">1</span>, return_bold=<span class="kw">True</span>)
+print(bold.shape)  <span class="comment"># (20, 1200, 360)</span></code></pre></div>
+<nav class="pager"><a href="model.html">← stabler.Model</a><a href="index.html">Overview →</a></nav></main><aside class="toc"><div class="eyebrow">On this page</div><a href="#parameters">Parameters</a><a href="#returns">Returns</a><a href="#notes">Notes</a><a href="#examples">Examples</a></aside></div>
+<footer><div class="outer"><span>StaBLER　·　Whole-brain modeling</span><span><a href="https://pypi.org/project/StaBLER/">PyPI</a>　 <a href="https://github.com/BrianYahoo/StaBLER/issues">Report an issue ↗</a></span></div></footer><dialog aria-labelledby="searchtitle"><button aria-label="Close">✕</button><h2 id="searchtitle">Search the guide<a aria-label="Link to section" class="headerlink" href="#searchtitle">#</a><a aria-label="Link to section" class="headerlink" href="#searchtitle">#</a></h2><input aria-label="Search" placeholder="Try jitter, CUDA or simulate"/><div class="hits"></div></dialog></body></html>

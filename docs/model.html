@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>stabler.Model — StaBLER 0.1.0</title><meta content="A fitted whole-brain circuit. Use stabler.fit to construct a model." name="description"/>
+<link href="assets/mark.svg" rel="icon"/><link href="styles.css" rel="stylesheet"/>
+<script defer="" src="index-data.js"></script><script defer="" src="guide.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="index.html"><img alt="" src="assets/mark.svg"/>StaBLER</a>
+<span class="tag">0.1.0</span><nav class="links"><a href="installation.html">Install</a><a href="quickstart.html">User guide</a><a href="reference.html">API reference</a><a href="https://github.com/BrianYahoo/StaBLER">GitHub ↗</a><button class="search">Search <kbd>/</kbd></button><button aria-expanded="false" class="menu">Menu</button></nav></div></header>
+<div class="shell"><aside class="sidebar" id="nav"><div class="eyebrow">User guide</div><a class="" href="index.html">Overview</a><a class="" href="installation.html">Installation</a><a class="" href="quickstart.html">First fit</a><a class="" href="fitting.html">Your own data</a><a class="" href="simulation.html">Simulation</a><a class="" href="method.html">Method</a><div class="eyebrow">API reference</div><a class="" href="reference.html">Overview</a><a class="" href="example.html">stabler.example</a><a class="" href="fit.html">stabler.fit</a><a class="active" href="model.html">stabler.Model</a><a class="" href="simulate.html">Model.simulate</a></aside><main id="main"><div class="crumb"><a href="index.html">StaBLER</a> / <a href="reference.html">API reference</a> / stabler.Model</div>
+<h1>stabler.Model</h1><div class="sig"><code>class stabler.Model</code> <a href="https://github.com/BrianYahoo/StaBLER/blob/v0.1.0/src/stabler/api.py">[source]</a></div><p>A fitted whole-brain circuit. Use stabler.fit to construct a model.</p><h2 id="attributes">Attributes<a aria-label="Link to section" class="headerlink" href="#attributes">#</a></h2>
+<dl class="fields">
+<dt><strong>analytical_fc</strong> <span>ndarray of shape (N, N)</span></dt><dd>Analytical FC calculated at the current coordinates.</dd>
+<dt><strong>empirical_fc</strong> <span>ndarray of shape (N, N)</span></dt><dd>Copy of the supplied FC.</dd>
+<dt><strong>parameters</strong> <span>dict</span></dt><dd>NumPy copies of gain, rho, mode, wee, wei, wie, drive, sigma_e, sigma_i and normalized sc.</dd>
+<dt><strong>best_epoch</strong> <span>int</span></dt><dd>Index of the minimum training loss. Zero denotes the initial state.</dd>
+<dt><strong>history</strong> <span>dict</span></dt><dd>NumPy arrays with one entry per evaluation, including the initial state. Keys include loss, r, mean, sd, mse and decay.</dd>
+<dt><strong>coordinates</strong> <span>dict</span></dt><dd>Mutable internal log coordinates as tensors. Changes affect subsequent predictions.</dd>
+<dt><strong>device</strong> <span>torch.device</span></dt><dd>Device on which the circuit is evaluated.</dd>
+</dl>
+<h2 id="methods">Methods<a aria-label="Link to section" class="headerlink" href="#methods">#</a></h2>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><a href="#predict">predict()</a></td><td>Return analytical FC as a PyTorch tensor.</td></tr><tr><td>point()</td><td>Return the physical state, recovered parameters, mode, decay rate, stability margins and neural drift.</td></tr><tr><td><a href="simulate.html">simulate()</a></td><td>Estimate FC from simulated BOLD signals.</td></tr></tbody></table></div>
+<h2 id="predict">Model.predict()<a aria-label="Link to section" class="headerlink" href="#predict">#</a></h2>
+<p>Returns an N × N tensor. To calculate derivatives, enable gradients on the coordinates of interest before calling this method.</p>
+<h2 id="examples">Examples<a aria-label="Link to section" class="headerlink" href="#examples">#</a></h2>
+<div class="snippet"><div><button type="button">Copy</button></div><pre><code><span class="kw">import</span> stabler
+sc, fc = stabler.example()
+model = stabler.fit(sc, fc, hemispheres=<span class="num">2</span>)
+weights = model.coordinates[<span class="str">"wee"</span>]
+weights.requires_grad_()
+model.predict()[<span class="num">0</span>, <span class="num">1</span>].backward()
+print(weights.grad.shape)  <span class="comment"># torch.Size([1, 360])</span></code></pre></div>
+<p>This derivative is with respect to log recurrent excitation. For physical values use <code>model.parameters["wee"]</code>.</p>
+<nav class="pager"><a href="fit.html">← stabler.fit</a><a href="simulate.html">Model.simulate →</a></nav></main><aside class="toc"><div class="eyebrow">On this page</div><a href="#attributes">Attributes</a><a href="#methods">Methods</a><a href="#predict">Model.predict()</a><a href="#examples">Examples</a></aside></div>
+<footer><div class="outer"><span>StaBLER　·　Whole-brain modeling</span><span><a href="https://pypi.org/project/StaBLER/">PyPI</a>　 <a href="https://github.com/BrianYahoo/StaBLER/issues">Report an issue ↗</a></span></div></footer><dialog aria-labelledby="searchtitle"><button aria-label="Close">✕</button><h2 id="searchtitle">Search the guide<a aria-label="Link to section" class="headerlink" href="#searchtitle">#</a><a aria-label="Link to section" class="headerlink" href="#searchtitle">#</a></h2><input aria-label="Search" placeholder="Try jitter, CUDA or simulate"/><div class="hits"></div></dialog></body></html>
