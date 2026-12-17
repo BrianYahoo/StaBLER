@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "StaBLER"
+version = "0.1.0"
+description = "Fit whole-brain circuits with block Lyapunov equations, adjoint gradients and eigenmode control"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name="BrianYahoo"}]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "torch>=2.2", "rich>=13"]
+keywords = ["neuroscience", "connectome", "fMRI", "Lyapunov", "functional-connectivity"]
+classifiers = ["Development Status :: 3 - Alpha", "Intended Audience :: Science/Research", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+
+[project.scripts]
+stabler-demo = "stabler.demo:main"
+
+[tool.setuptools.package-data]
+stabler = ["kernel.cu", "glasser360.npz"]
