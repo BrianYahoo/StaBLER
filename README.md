@@ -82,6 +82,6 @@ The accompanying manuscript presents the derivation of StaBLER, compares fitting
 
 <sup>*</sup> Correspondence and requests for materials should be addressed to Douglas Zhou or Songting Li.
 
-- **Boran Yang** — `bryan-g@sjtu.edu.cn` (software)
+- **Boran Yang** — `bryan-g@sjtu.edu.cn` (first author)
 - **Douglas Zhou** — `zdz@sjtu.edu.cn`
 - **Songting Li** — `songting@sjtu.edu.cn`
