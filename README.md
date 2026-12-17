@@ -1,18 +1,18 @@
 <div align="center">
-  <img src="docs/assets/mark.svg" width="112" alt="StaBLER">
+  <img src="docs/assets/mark.svg" width="86" alt="StaBLER">
   <h1>StaBLER</h1>
   <p><strong>Efficient and Stable Whole-Brain Model Fitting via Block-Lyapunov<br>Adjoint Differentiation with Eigenmode Reparameterization</strong></p>
   <p><a href="https://pypi.org/project/StaBLER/"><img src="https://img.shields.io/pypi/v/StaBLER?color=166962" alt="PyPI"></a> <img src="https://img.shields.io/badge/Python-3.10%2B-315771" alt="Python 3.10 and later"> <img src="https://img.shields.io/badge/PyTorch-CPU%20%7C%20CUDA-766285" alt="PyTorch on CPU or CUDA"></p>
   <p><a href="https://brianyahoo.github.io/StaBLER/">Documentation</a> · <a href="#first-fit">First fit</a> · <a href="#method">Method</a> · <a href="https://brianyahoo.github.io/StaBLER/reference.html">API reference</a></p>
 </div>
 
-StaBLER estimates local circuit properties and long-range coupling from resting-state functional connectivity (FC). Supply a structural connectivity matrix (SC) and a target FC. The fitted model predicts FC analytically and can simulate the nonlinear circuit under new noise realizations.
+StaBLER fits whole-brain circuits to resting-state functional connectivity (FC). Start with a structural connectivity matrix (SC) and an empirical FC matrix. Estimate regional parameters, optionally infer long-range coupling, and compare the analytical prediction with independent nonlinear simulations.
 
-| Empirical FC | Analytical FC | Simulated FC |
-| :---: | :---: | :---: |
-| ![Empirical group FC](docs/assets/target.png) | ![Stationary prediction](docs/assets/analytical.png) | ![Mean of 20 simulated FCs](docs/assets/simulated.png) |
-
-*Glasser360 · Infer SC.* The three matrices share the same regional order and display range. In this example, simulated FC correlated **0.968** with the observations and **0.992** with the analytical prediction. [Reproduce the comparison](https://brianyahoo.github.io/StaBLER/quickstart.html).
+<p align="center">
+  <a href="https://brianyahoo.github.io/StaBLER/quickstart.html"><img src="docs/assets/overview.png" width="606" alt="Three simulated BOLD traces and a comparison of simulated, empirical and analytical FC. The simulated FC correlates 0.968 with empirical FC and 0.992 with analytical FC."></a>
+  <br>
+  <sub><strong>Glasser360 · Infer SC</strong>　 Three regions from one trial · FC averaged across 20 trials · <a href="https://brianyahoo.github.io/StaBLER/quickstart.html">Reproduce this example</a></sub>
+</p>
 
 ## First fit
 
@@ -29,9 +29,11 @@ analytical = model.analytical_fc
 simulated = model.simulate(seed=1)
 ~~~
 
-For your own arrays, start with **stabler.fit(sc, fc)**. Rows in SC receive input from columns. Use a zero diagonal and match the parcel order in both matrices. The bilateral example has two equal blocks, left then right. [Prepare your data](https://brianyahoo.github.io/StaBLER/fitting.html).
+For your own data, call <code>stabler.fit(sc, fc)</code>. Rows in SC receive input from columns. Use a zero diagonal and match the parcel order in both matrices. The bilateral example has two equal blocks, left then right. [Prepare your data](https://brianyahoo.github.io/StaBLER/fitting.html).
 
-| Choice | What changes |
+## Fitting options
+
+| Option | Behavior |
 | --- | --- |
 | Fix SC (default) | Estimate regional parameters and global gain with relative projections fixed. |
 | Infer SC | Also redistribute supported incoming weights at fixed total structural input. |
@@ -47,6 +49,8 @@ print(model.best_epoch, model.parameters["rho"])
 print(model.history["r"][model.best_epoch])
 ~~~
 
+## Simulation and visualization
+
 A full simulation integrates 984,000 steps per trial. For a short installation check with a plot, use the optional plotting dependencies.
 
 ~~~sh
@@ -54,7 +58,7 @@ python -m pip install 'StaBLER[plot]'
 stabler-demo --device cpu --quick --epochs 3 --save comparison.pdf
 ~~~
 
-The short demo checks the interface. For a scientific comparison, use the full acquisition in the first example. [Simulation guide](https://brianyahoo.github.io/StaBLER/simulation.html).
+Use the short demo to check your installation. The full acquisition in the first example reproduces the comparison above. [Simulation guide](https://brianyahoo.github.io/StaBLER/simulation.html).
 
 ## Method
 
